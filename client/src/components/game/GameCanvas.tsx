@@ -92,11 +92,18 @@ export default function GameCanvas() {
       player.x = Math.max(player.radius, Math.min(renderer.width - player.radius, player.x));
       player.y = Math.max(player.radius, Math.min(renderer.height - player.radius, player.y));
 
-      // Check debris collection
+      // Deploy net and check debris collection
       if (keys[' ']) { // Spacebar
+        player.deployNet();
         for (let i = debris.length - 1; i >= 0; i--) {
           const debrisPiece = debris[i];
-          if (checkCollision(player, debrisPiece)) {
+          const distance = Math.sqrt(
+            Math.pow(player.x - debrisPiece.x, 2) + 
+            Math.pow(player.y - debrisPiece.y, 2)
+          );
+          
+          // Check if debris is within net range
+          if (distance <= player.netRadius) {
             // Collect debris
             collectDebris(debrisPiece.type, 1);
             addScore(debrisPiece.value);
@@ -116,7 +123,7 @@ export default function GameCanvas() {
 
       // Update entities
       player.update();
-      debris.forEach(d => d.update());
+      debris.forEach(d => d.update(renderer.width, renderer.height));
       planet.update();
 
       // Render everything

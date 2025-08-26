@@ -79,7 +79,7 @@ export default function GameUI() {
         </div>
         <div className="text-xs text-gray-300 space-y-1">
           <p>WASD / Arrows: Move</p>
-          <p>Spacebar: Collect</p>
+          <p>Spacebar: Deploy Net</p>
           {gamePhase === 'collecting' && <p>M: Manufacturing</p>}
         </div>
       </Card>
@@ -88,7 +88,7 @@ export default function GameUI() {
       {gamePhase === 'collecting' && (
         <Card className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-black/80 border-purple-500/50 text-white p-3 pointer-events-auto">
           <p className="text-sm text-center text-purple-400">
-            Navigate to debris and press Spacebar to collect
+            Move near debris and press Spacebar to deploy your collection net
           </p>
         </Card>
       )}

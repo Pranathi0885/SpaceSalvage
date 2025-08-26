@@ -55,8 +55,8 @@ export default function StartScreen() {
 
           <div className="space-y-2 text-xs text-gray-400 bg-gray-900/50 p-3 rounded">
             <p><strong>Controls:</strong></p>
-            <p>WASD or Arrow Keys - Move spaceship</p>
-            <p>Spacebar - Collect debris when near</p>
+            <p>WASD or Arrow Keys - Move astronaut</p>
+            <p>Spacebar - Deploy collection net</p>
             <p>M - Open manufacturing panel</p>
           </div>
 

@@ -15,14 +15,26 @@ export class Entity {
   }
 }
 
-// Player spaceship
+// Player astronaut
 export class Player extends Entity {
+  hasNet: boolean;
+  netRadius: number;
+  
   constructor(x: number, y: number) {
     super(x, y, 15);
+    this.hasNet = false;
+    this.netRadius = 25;
   }
   
   update() {
     // Player update logic (if needed)
+  }
+  
+  deployNet() {
+    this.hasNet = true;
+    setTimeout(() => {
+      this.hasNet = false;
+    }, 500); // Net deploys for 500ms
   }
 }
 
@@ -32,6 +44,8 @@ export class Debris extends Entity {
   value: number;
   rotation: number;
   rotationSpeed: number;
+  velocityX: number;
+  velocityY: number;
   
   constructor(x: number, y: number, type: string) {
     super(x, y, 8);
@@ -39,6 +53,8 @@ export class Debris extends Entity {
     this.value = this.getValueForType(type);
     this.rotation = 0;
     this.rotationSpeed = (Math.random() - 0.5) * 0.1;
+    this.velocityX = (Math.random() - 0.5) * 2; // Random horizontal movement
+    this.velocityY = (Math.random() - 0.5) * 2; // Random vertical movement
   }
   
   private getValueForType(type: string): number {
@@ -53,8 +69,22 @@ export class Debris extends Entity {
     return values[type] || 10;
   }
   
-  update() {
+  update(canvasWidth: number, canvasHeight: number) {
     this.rotation += this.rotationSpeed;
+    
+    // Move debris
+    this.x += this.velocityX;
+    this.y += this.velocityY;
+    
+    // Bounce off edges
+    if (this.x <= this.radius || this.x >= canvasWidth - this.radius) {
+      this.velocityX *= -1;
+      this.x = Math.max(this.radius, Math.min(canvasWidth - this.radius, this.x));
+    }
+    if (this.y <= this.radius || this.y >= canvasHeight - this.radius) {
+      this.velocityY *= -1;
+      this.y = Math.max(this.radius, Math.min(canvasHeight - this.radius, this.y));
+    }
   }
 }
 

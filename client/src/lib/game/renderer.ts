@@ -33,24 +33,73 @@ export class GameRenderer {
     this.ctx.save();
     this.ctx.translate(player.x, player.y);
     
-    // Draw spaceship as a triangle
-    this.ctx.fillStyle = '#00ff88';
-    this.ctx.strokeStyle = '#ffffff';
+    // Draw astronaut body
+    this.ctx.fillStyle = '#ffffff';
+    this.ctx.strokeStyle = '#cccccc';
     this.ctx.lineWidth = 2;
     
+    // Helmet
     this.ctx.beginPath();
-    this.ctx.moveTo(0, -player.radius);
-    this.ctx.lineTo(-player.radius * 0.6, player.radius * 0.8);
-    this.ctx.lineTo(player.radius * 0.6, player.radius * 0.8);
-    this.ctx.closePath();
+    this.ctx.arc(0, -player.radius * 0.3, player.radius * 0.6, 0, Math.PI * 2);
     this.ctx.fill();
     this.ctx.stroke();
     
-    // Engine glow
+    // Body
+    this.ctx.fillStyle = '#00ff88';
+    this.ctx.fillRect(-player.radius * 0.4, -player.radius * 0.1, player.radius * 0.8, player.radius * 1.2);
+    this.ctx.strokeRect(-player.radius * 0.4, -player.radius * 0.1, player.radius * 0.8, player.radius * 1.2);
+    
+    // Arms
+    this.ctx.fillStyle = '#ffffff';
+    this.ctx.fillRect(-player.radius * 0.8, player.radius * 0.1, player.radius * 0.3, player.radius * 0.6);
+    this.ctx.fillRect(player.radius * 0.5, player.radius * 0.1, player.radius * 0.3, player.radius * 0.6);
+    
+    // Legs
+    this.ctx.fillRect(-player.radius * 0.3, player.radius * 1.1, player.radius * 0.25, player.radius * 0.8);
+    this.ctx.fillRect(player.radius * 0.05, player.radius * 1.1, player.radius * 0.25, player.radius * 0.8);
+    
+    // Jetpack
+    this.ctx.fillStyle = '#444444';
+    this.ctx.fillRect(-player.radius * 0.2, player.radius * 0.2, player.radius * 0.4, player.radius * 0.6);
+    this.ctx.strokeRect(-player.radius * 0.2, player.radius * 0.2, player.radius * 0.4, player.radius * 0.6);
+    
+    // Jetpack flames
     this.ctx.fillStyle = '#ff4444';
     this.ctx.beginPath();
-    this.ctx.arc(0, player.radius * 0.6, 3, 0, Math.PI * 2);
+    this.ctx.arc(-player.radius * 0.1, player.radius * 0.9, 2, 0, Math.PI * 2);
     this.ctx.fill();
+    this.ctx.beginPath();
+    this.ctx.arc(player.radius * 0.1, player.radius * 0.9, 2, 0, Math.PI * 2);
+    this.ctx.fill();
+    
+    // Draw net if deployed
+    if (player.hasNet) {
+      this.ctx.strokeStyle = '#ffaa00';
+      this.ctx.lineWidth = 3;
+      this.ctx.beginPath();
+      this.ctx.arc(0, 0, player.netRadius, 0, Math.PI * 2);
+      this.ctx.stroke();
+      
+      // Net pattern
+      this.ctx.lineWidth = 1;
+      for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2;
+        this.ctx.beginPath();
+        this.ctx.moveTo(0, 0);
+        this.ctx.lineTo(
+          Math.cos(angle) * player.netRadius,
+          Math.sin(angle) * player.netRadius
+        );
+        this.ctx.stroke();
+      }
+      
+      // Circular net lines
+      for (let r = player.netRadius * 0.3; r < player.netRadius; r += player.netRadius * 0.3) {
+        this.ctx.beginPath();
+        this.ctx.arc(0, 0, r, 0, Math.PI * 2);
+        this.ctx.stroke();
+      }
+    }
     
     this.ctx.restore();
   }
