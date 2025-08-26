@@ -43,6 +43,7 @@ interface SpaceGameState {
   addScore: (points: number) => void;
   manufactureProduct: (ingredients: Inventory, profit: number) => void;
   upgradeTool: (tool: keyof Tools, cost: number) => void;
+  completeMission: () => void;
   reset: () => void;
 }
 
@@ -90,6 +91,13 @@ export const useSpaceGame = create<SpaceGameState>()(
           gamePhase: "collecting" 
         });
       }
+    },
+    
+    completeMission: () => {
+      set((state) => ({
+        currentStage: state.currentStage + 1
+      }));
+      console.log('Mission completed! Stage increased');
     },
     
     collectDebris: (type, amount) => {

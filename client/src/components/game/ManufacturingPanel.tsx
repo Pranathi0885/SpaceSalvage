@@ -10,7 +10,8 @@ export default function ManufacturingPanel() {
     credits,
     manufactureProduct, 
     setGamePhase,
-    currentPlanet 
+    currentPlanet,
+    completeMission
   } = useSpaceGame();
 
   const canCraft = (recipe: typeof recipes[0]) => {
@@ -146,10 +147,13 @@ export default function ManufacturingPanel() {
               Continue Collecting
             </Button>
             <Button
-              onClick={() => setGamePhase('planet_selection')}
-              className="bg-purple-600 hover:bg-purple-700"
+              onClick={() => {
+                completeMission();
+                setGamePhase('planet_selection');
+              }}
+              className="bg-green-600 hover:bg-green-700"
             >
-              Select New Planet
+              Complete Mission & Return
             </Button>
           </div>
         </CardContent>
