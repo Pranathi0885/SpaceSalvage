@@ -19,6 +19,7 @@ export default function GameCanvas() {
     currentPlanet, 
     inventory, 
     score, 
+    tools,
     collectDebris, 
     setGamePhase,
     addScore 
@@ -42,8 +43,8 @@ export default function GameCanvas() {
     // Initialize renderer
     rendererRef.current = new GameRenderer(ctx, canvas.width, canvas.height);
 
-    // Initialize player
-    playerRef.current = new Player(canvas.width / 2, canvas.height / 2);
+    // Initialize player with upgraded tools
+    playerRef.current = new Player(canvas.width / 2, canvas.height / 2, tools);
 
     // Initialize planet
     planetRef.current = new Planet(
@@ -81,12 +82,11 @@ export default function GameCanvas() {
       const debris = debrisRef.current;
       const planet = planetRef.current!;
 
-      // Handle input
-      const speed = 5;
-      if (keys.w || keys.ArrowUp) player.y -= speed;
-      if (keys.s || keys.ArrowDown) player.y += speed;
-      if (keys.a || keys.ArrowLeft) player.x -= speed;
-      if (keys.d || keys.ArrowRight) player.x += speed;
+      // Handle input with upgraded speed
+      if (keys.w || keys.ArrowUp) player.y -= player.speed;
+      if (keys.s || keys.ArrowDown) player.y += player.speed;
+      if (keys.a || keys.ArrowLeft) player.x -= player.speed;
+      if (keys.d || keys.ArrowRight) player.x += player.speed;
 
       // Keep player in bounds
       player.x = Math.max(player.radius, Math.min(renderer.width - player.radius, player.x));

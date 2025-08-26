@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 import { planets, recipes } from "@/lib/game/gameData";
 
-export type GamePhase = "start" | "planet_selection" | "traveling" | "collecting" | "manufacturing";
+export type GamePhase = "story" | "start" | "tools_upgrade" | "planet_selection" | "traveling" | "collecting" | "manufacturing";
 
 interface Planet {
   id: string;
@@ -20,6 +20,12 @@ interface Inventory {
   [key: string]: number;
 }
 
+interface Tools {
+  netSize: number;
+  jetpackSpeed: number;
+  scannerRange: number;
+}
+
 interface SpaceGameState {
   gamePhase: GamePhase;
   currentPlanet: Planet | null;
@@ -27,6 +33,7 @@ interface SpaceGameState {
   score: number;
   credits: number;
   inventory: Inventory;
+  tools: Tools;
   
   // Actions
   startGame: () => void;
@@ -35,6 +42,7 @@ interface SpaceGameState {
   collectDebris: (type: string, amount: number) => void;
   addScore: (points: number) => void;
   manufactureProduct: (ingredients: Inventory, profit: number) => void;
+  upgradeTool: (tool: keyof Tools, cost: number) => void;
   reset: () => void;
 }
 
@@ -45,16 +53,23 @@ const initialInventory: Inventory = {
   'metal scraps': 0,
   'circuit boards': 0,
   'fuel cells': 0,
+  'advanced alloys': 0,
+  'quantum cores': 0,
 };
 
 export const useSpaceGame = create<SpaceGameState>()(
   subscribeWithSelector((set, get) => ({
-    gamePhase: "start",
+    gamePhase: "story",
     currentPlanet: null,
     currentStage: 1,
     score: 0,
     credits: 1000,
     inventory: { ...initialInventory },
+    tools: {
+      netSize: 25,
+      jetpackSpeed: 5,
+      scannerRange: 50
+    },
     
     startGame: () => {
       console.log("Starting game");
@@ -111,14 +126,36 @@ export const useSpaceGame = create<SpaceGameState>()(
       console.log(`Manufactured product for ${profit} credits`);
     },
     
+    upgradeTool: (tool, cost) => {
+      set((state) => {
+        if (state.credits >= cost) {
+          const newTools = { ...state.tools };
+          if (tool === 'netSize') newTools.netSize += 10;
+          if (tool === 'jetpackSpeed') newTools.jetpackSpeed += 2;
+          if (tool === 'scannerRange') newTools.scannerRange += 25;
+          
+          return {
+            tools: newTools,
+            credits: state.credits - cost
+          };
+        }
+        return state;
+      });
+    },
+    
     reset: () => {
       set({
-        gamePhase: "start",
+        gamePhase: "story",
         currentPlanet: null,
         currentStage: 1,
         score: 0,
         credits: 1000,
-        inventory: { ...initialInventory }
+        inventory: { ...initialInventory },
+        tools: {
+          netSize: 25,
+          jetpackSpeed: 5,
+          scannerRange: 50
+        }
       });
     }
   }))

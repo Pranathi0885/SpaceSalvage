@@ -19,11 +19,13 @@ export class Entity {
 export class Player extends Entity {
   hasNet: boolean;
   netRadius: number;
+  speed: number;
   
-  constructor(x: number, y: number) {
+  constructor(x: number, y: number, tools?: any) {
     super(x, y, 15);
     this.hasNet = false;
-    this.netRadius = 25;
+    this.netRadius = tools?.netSize || 25;
+    this.speed = tools?.jetpackSpeed || 5;
   }
   
   update() {
@@ -64,7 +66,9 @@ export class Debris extends Entity {
       'satellite parts': 50,
       'metal scraps': 20,
       'circuit boards': 75,
-      'fuel cells': 100
+      'fuel cells': 100,
+      'advanced alloys': 150,
+      'quantum cores': 250
     };
     return values[type] || 10;
   }

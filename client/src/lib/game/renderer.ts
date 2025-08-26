@@ -115,7 +115,9 @@ export class GameRenderer {
       'satellite parts': '#4488ff',
       'metal scraps': '#666666',
       'circuit boards': '#00ff44',
-      'fuel cells': '#ff44ff'
+      'fuel cells': '#ff44ff',
+      'advanced alloys': '#ff8800',
+      'quantum cores': '#8844ff'
     };
     
     this.ctx.fillStyle = colors[debris.type] || '#ffffff';

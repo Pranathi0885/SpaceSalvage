@@ -4,7 +4,7 @@ import { useSpaceGame } from "@/lib/stores/useSpaceGame";
 import { Rocket, Star, Zap } from "lucide-react";
 
 export default function StartScreen() {
-  const { startGame } = useSpaceGame();
+  const { startGame, setGamePhase } = useSpaceGame();
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-indigo-900 via-purple-900 to-black">
@@ -41,15 +41,15 @@ export default function StartScreen() {
           <div className="space-y-3 text-sm text-gray-300">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-yellow-400" />
-              <span>Travel between planets collecting space debris</span>
+              <span>Travel to all seven planets in our solar system</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-green-400" />
-              <span>Manufacture products from collected materials</span>
+              <span>Upgrade your tools and equipment</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-blue-400" />
-              <span>Progress through multiple planetary stages</span>
+              <span>Manufacture valuable products for profit</span>
             </div>
           </div>
 
@@ -60,12 +60,20 @@ export default function StartScreen() {
             <p>M - Open manufacturing panel</p>
           </div>
 
-          <Button 
-            onClick={startGame}
-            className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3"
-          >
-            Launch Mission
-          </Button>
+          <div className="space-y-3">
+            <Button 
+              onClick={() => setGamePhase('tools_upgrade')}
+              className="w-full bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white font-semibold py-3"
+            >
+              Upgrade Tools
+            </Button>
+            <Button 
+              onClick={startGame}
+              className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold py-3"
+            >
+              Launch Mission
+            </Button>
+          </div>
         </CardContent>
       </Card>
     </div>

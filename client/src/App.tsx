@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useAudio } from "./lib/stores/useAudio";
 import { useSpaceGame } from "./lib/stores/useSpaceGame";
+import StoryIntro from "./components/game/StoryIntro";
 import StartScreen from "./components/game/StartScreen";
+import ToolsUpgrade from "./components/game/ToolsUpgrade";
 import PlanetSelection from "./components/game/PlanetSelection";
 import GameCanvas from "./components/game/GameCanvas";
 import GameUI from "./components/game/GameUI";
@@ -34,7 +36,9 @@ function App() {
       overflow: 'hidden',
       backgroundColor: '#000012'
     }}>
+      {gamePhase === 'story' && <StoryIntro />}
       {gamePhase === 'start' && <StartScreen />}
+      {gamePhase === 'tools_upgrade' && <ToolsUpgrade />}
       {gamePhase === 'planet_selection' && <PlanetSelection />}
       {(gamePhase === 'traveling' || gamePhase === 'collecting' || gamePhase === 'manufacturing') && (
         <>

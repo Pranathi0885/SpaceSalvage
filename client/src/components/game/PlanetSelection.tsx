@@ -31,6 +31,9 @@ export default function PlanetSelection() {
         </CardHeader>
 
         <CardContent>
+          <div className="mb-4 text-center">
+            <p className="text-sm text-blue-400">🌍 Your journey begins from Earth orbit</p>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {availablePlanets.map((planet) => (
               <Card 

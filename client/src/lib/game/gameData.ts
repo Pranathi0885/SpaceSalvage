@@ -4,7 +4,7 @@ export const planets = [
     id: 'earth',
     name: 'Earth Orbit',
     description: 'Low orbit around Earth with basic space debris',
-    distance: 0.1,
+    distance: 0.0,
     difficulty: 1,
     profitMultiplier: 1.0,
     debrisTypes: ['nuts', 'bolts', 'metal scraps'],
@@ -13,7 +13,7 @@ export const planets = [
   },
   {
     id: 'luna',
-    name: 'Luna',
+    name: 'Luna (Moon)',
     description: 'Moon orbit with abandoned satellite components',
     distance: 0.4,
     difficulty: 2,
@@ -34,26 +34,48 @@ export const planets = [
     stageRequired: 2
   },
   {
-    id: 'europa',
-    name: 'Europa',
-    description: 'Jupiter moon with advanced research station wreckage',
+    id: 'jupiter',
+    name: 'Jupiter',
+    description: 'Gas giant with floating research station remnants',
     distance: 5.2,
     difficulty: 4,
-    profitMultiplier: 3.0,
-    debrisTypes: ['circuit boards', 'fuel cells', 'satellite parts'],
-    color: '#88ccff',
+    profitMultiplier: 2.5,
+    debrisTypes: ['circuit boards', 'fuel cells', 'satellite parts', 'metal scraps'],
+    color: '#ffaa66',
     stageRequired: 3
   },
   {
-    id: 'titan',
-    name: 'Titan',
-    description: 'Saturn moon with rare materials from deep space missions',
+    id: 'saturn',
+    name: 'Saturn',
+    description: 'Ringed planet with mining equipment debris',
     distance: 9.5,
     difficulty: 5,
-    profitMultiplier: 4.0,
+    profitMultiplier: 3.0,
     debrisTypes: ['fuel cells', 'circuit boards', 'satellite parts'],
-    color: '#ffaa44',
+    color: '#ffcc88',
     stageRequired: 4
+  },
+  {
+    id: 'uranus',
+    name: 'Uranus',
+    description: 'Ice giant with ancient probe fragments',
+    distance: 19.2,
+    difficulty: 6,
+    profitMultiplier: 3.5,
+    debrisTypes: ['fuel cells', 'circuit boards', 'satellite parts', 'advanced alloys'],
+    color: '#66ccff',
+    stageRequired: 5
+  },
+  {
+    id: 'neptune',
+    name: 'Neptune',
+    description: 'Distant ice giant with rare deep space materials',
+    distance: 30.1,
+    difficulty: 7,
+    profitMultiplier: 4.5,
+    debrisTypes: ['fuel cells', 'circuit boards', 'advanced alloys', 'quantum cores'],
+    color: '#4466ff',
+    stageRequired: 6
   }
 ];
 
